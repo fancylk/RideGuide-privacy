@@ -18,47 +18,57 @@
 <p>Last updated: June 11, 2026</p>
 <p><a href="privacy-policy.html">中文</a> &nbsp;|&nbsp; <a href="data-deletion-en.html">Data deletion</a></p>
 
-<p>RideGuide is developed by taoge. This policy explains what we collect, how we use it, and your choices.</p>
+<p>RideGuide is developed by taoge. This policy explains what we collect, how we use it, and your choices. RideGuide is a fitness and cycling companion app, <strong>not a medical device</strong> and does not provide medical diagnosis or treatment.</p>
 
 <h2>1. Information we collect</h2>
-<p><strong>Ride &amp; motion data</strong> — GPS, distance, speed, power estimates: stored locally on your device.</p>
-<p><strong>Health &amp; sensors</strong> — BLE heart rate/cadence; optional Health Connect sleep/HRV/resting HR (read-only, with your permission).</p>
-<p><strong>Calendar (optional)</strong> — Event titles to detect holidays for training scheduling.</p>
-<p><strong>Camera</strong> — On-device posture analysis via ML Kit; no images are recorded or uploaded.</p>
+<p><strong>Ride &amp; motion data</strong> — GPS, distance, speed, power estimates, elevation: stored locally on your device by default.</p>
+<p><strong>Health &amp; sensors</strong> — BLE heart rate/cadence from paired devices; optional Health Connect sleep, HRV, and resting heart rate (read-only, with your permission, processed on-device for fatigue hints).</p>
+<p><strong>Calendar (optional)</strong> — Event titles only, to detect holidays for training scheduling when you grant <code>READ_CALENDAR</code>.</p>
+<p><strong>Camera &amp; video</strong> — Live posture coaching uses the camera on-device via ML Kit. Posture analysis from a video you pick is processed on-device. We do not upload raw video by default.</p>
+<p><strong>Weather</strong> — Approximate latitude/longitude is sent to <a href="https://open-meteo.com/">Open-Meteo</a> to show local weather during rides and training.</p>
 
 <h2>2. Third-party services</h2>
 <ul>
-    <li><strong>Maps</strong> — AMap, Baidu Maps, Google Maps, or OpenStreetMap (your choice)</li>
-    <li><strong>Firebase Crashlytics</strong> — Crash logs after you agree to this policy; can be disabled in About &amp; Privacy</li>
-    <li><strong>Cloud AI</strong> — Training plan generation via Firebase Vertex AI or compatible providers, only after separate AI terms consent</li>
-    <li><strong>Google Drive</strong> — Optional encrypted backup to your own account</li>
+    <li><strong>Maps (your choice)</strong> — AMap, Baidu Maps, Google Maps, or OpenStreetMap tiles. Map providers may receive device/network/location data per their policies:
+        <a href="https://lbs.amap.com/pages/privacy/">AMap</a>,
+        <a href="https://map.baidu.com/zt/qudao/newfengchao/2014html/privacy.html">Baidu</a>,
+        <a href="https://policies.google.com/privacy">Google</a>.</li>
+    <li><strong>Firebase Crashlytics</strong> — Crash stack traces, device model, and OS version after you agree to this policy; can be disabled in About &amp; Privacy.</li>
+    <li><strong>Cloud AI (training plans)</strong> — After separate AI training terms consent, aggregated body profile, ride summaries (no raw GPS tracks), and plan context may be sent to Firebase Vertex AI or a compatible API you configure.</li>
+    <li><strong>Cloud AI (posture, optional)</strong> — If you enable cloud posture analysis, a single key-frame image plus pose metrics may be sent to Firebase Vertex AI or a third-party API you configure.</li>
+    <li><strong>Remote voice coach TTS (optional)</strong> — If you configure a remote TTS API key, coaching phrase text is sent to that endpoint (default: Xiaomi MiMo API) to synthesize speech; audio is cached on-device.</li>
+    <li><strong>Google Drive</strong> — Optional encrypted backup to your own Google account when you sign in.</li>
 </ul>
 
-<h2>2. Storage &amp; security</h2>
+<h2>3. Storage &amp; security</h2>
 <ul>
-    <li>Core data is stored in a local SQLite database</li>
-    <li>Release builds use R8 shrinking/obfuscation; API keys use build config and encrypted storage</li>
+    <li>Core ride and training data is stored in a local SQLite database.</li>
+    <li>Preferences use SharedPreferences; sensitive API keys use encrypted storage where applicable.</li>
+    <li>Release builds use R8 shrinking/obfuscation.</li>
 </ul>
 
-<h2>3. Permissions</h2>
+<h2>4. Permissions</h2>
 <ul>
-    <li><strong>Location (foreground)</strong> — Ride tracking and maps; continuous tracking during rides uses a foreground service (no background location permission)</li>
-    <li><strong>Bluetooth</strong> — External sensors</li>
-    <li><strong>Notifications</strong> — Ride session status</li>
-    <li><strong>Health Connect</strong> — Optional fatigue analysis</li>
+    <li><strong>Location (foreground)</strong> — Ride tracking and maps; continuous tracking during rides uses a foreground service. We do <strong>not</strong> request background location.</li>
+    <li><strong>Bluetooth</strong> — External sensors.</li>
+    <li><strong>Notifications</strong> — Ride session foreground status.</li>
+    <li><strong>Camera</strong> — Live posture coaching and on-device pose detection.</li>
+    <li><strong>Calendar</strong> — Optional holiday detection for training.</li>
+    <li><strong>Health Connect</strong> — Optional fatigue analysis (read-only).</li>
 </ul>
 
-<h2>4. Your rights</h2>
+<h2>5. Your rights</h2>
 <ul>
-    <li>View, export, or <a href="data-deletion-en.html">delete local data</a> in the app</li>
-    <li>Disable crash reporting, revoke AI terms, or revoke overall privacy consent</li>
-    <li>Revoke system permissions anytime in device settings</li>
+    <li>View, export, or <a href="data-deletion-en.html">delete local data</a> in the app.</li>
+    <li>Disable crash reporting, revoke AI terms, or revoke overall privacy consent.</li>
+    <li>Revoke system permissions anytime in device settings.</li>
+    <li>Delete Google Drive backups separately on the Backup screen.</li>
 </ul>
 
-<h2>5. Children</h2>
+<h2>6. Children</h2>
 <p>Not directed at children under 13.</p>
 
-<h2>6. Contact</h2>
+<h2>7. Contact</h2>
 <p><a href="https://github.com/taoge/RideGuide/issues">GitHub Issues</a> or the developer email on the Play Store listing.</p>
 </body>
 </html>

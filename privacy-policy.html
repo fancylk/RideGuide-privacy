@@ -31,91 +31,90 @@
 <p class="update-date">最后更新：2026 年 6 月 11 日 &nbsp;|&nbsp; 生效日期：2026 年 6 月 11 日</p>
 <p><a href="privacy-policy-en.html">English</a> &nbsp;|&nbsp; <a href="data-deletion.html">数据删除说明</a></p>
 
-<p>RideGuide（以下简称"本应用"）由 taoge（以下简称"我们"）开发和运营。我们非常重视您的隐私，本隐私政策旨在向您说明我们如何收集、使用、存储和保护您的个人信息。</p>
+<p>RideGuide（以下简称「本应用」）由 taoge（以下简称「我们」）开发和运营。本应用是骑行与健身辅助工具，<strong>不是医疗器械</strong>，不提供医疗诊断或治疗。本政策说明我们如何收集、使用、存储和保护您的信息。</p>
 
 <h2>一、我们收集的信息</h2>
 
 <p><strong>1. 骑行与运动数据</strong></p>
-<p>在您使用骑行追踪功能时，本应用会在本地设备上收集并存储以下数据：</p>
 <ul>
-    <li>GPS 定位数据（经纬度、海拔、速度、方向）</li>
-    <li>骑行距离、时长、平均速度等运动指标</li>
-    <li>估算功率输出（基于速度和坡度计算）</li>
+    <li>GPS 定位（经纬度、海拔、速度、方向）、距离、时长、估算功率等</li>
+    <li>默认仅存储在设备本地，不上传至我们的服务器</li>
 </ul>
-<p>这些数据仅存储在您的设备本地数据库中，不会上传至我们的服务器。</p>
 
-<p><strong>2. 健康与生物传感器数据</strong></p>
+<p><strong>2. 健康与传感器数据</strong></p>
 <ul>
-    <li>通过蓝牙（BLE）连接的外部传感器数据：心率、踏频</li>
-    <li>通过 Health Connect 读取的数据：静息心率、心率变异性、睡眠数据（仅在您授权后）</li>
+    <li>蓝牙外设：心率、踏频</li>
+    <li>Health Connect（可选、只读）：静息心率、HRV、睡眠，用于本地疲劳建议</li>
 </ul>
-<p>这些数据用于疲劳评估和训练建议，仅在本地处理。</p>
 
 <p><strong>3. 日历数据（可选）</strong></p>
-<p>如果您授权日历访问权限，本应用会读取日历事件标题以识别法定节假日，用于优化训练计划安排。您可以在系统设置中随时撤销此权限。</p>
+<p>在您授权后，仅读取日历事件标题以识别节假日，优化训练安排。</p>
 
-<p><strong>4. 相机数据</strong></p>
-<p>本应用使用相机功能进行骑行姿态分析（基于 ML Kit 姿态检测）。相机画面仅在设备上实时处理，不会录制或上传任何图像。</p>
+<p><strong>4. 相机与视频</strong></p>
+<p>实时姿势教练在设备上使用 ML Kit 处理相机画面。您从相册选择的骑行视频在本地分析；默认不上传原始视频。</p>
+
+<p><strong>5. 天气</strong></p>
+<p>为显示骑行与训练天气，会将大致经纬度发送至 <a href="https://open-meteo.com/">Open-Meteo</a>。</p>
 
 <h2>二、第三方服务</h2>
 
-<p><strong>1. 地图服务</strong></p>
-<p>本应用集成了以下地图服务提供商（取决于您的选择）：</p>
+<p><strong>1. 地图服务（取决于您的设置）</strong></p>
 <ul>
-    <li><strong>高德地图（AMap）</strong>：提供地图显示、地理编码、路线规划。高德可能收集设备标识和网络信息以提供定位服务。请参阅<a href="https://lbs.amap.com/pages/privacy/">高德隐私政策</a>。</li>
-    <li><strong>百度地图</strong>：提供地图显示和定位。请参阅<a href="https://map.baidu.com/zt/qudao/newfengchao/2014html/privacy.html">百度地图隐私政策</a>。</li>
-    <li><strong>Google Maps</strong>：提供地图显示和路线导航。请参阅 <a href="https://policies.google.com/privacy">Google 隐私政策</a>。</li>
-    <li><strong>OpenStreetMap</strong>：开源地图数据，通过在线瓦片服务加载。</li>
+    <li><strong>高德地图</strong> — <a href="https://lbs.amap.com/pages/privacy/">隐私政策</a></li>
+    <li><strong>百度地图</strong> — <a href="https://map.baidu.com/zt/qudao/newfengchao/2014html/privacy.html">隐私政策</a></li>
+    <li><strong>Google Maps</strong> — <a href="https://policies.google.com/privacy">Google 隐私政策</a></li>
+    <li><strong>OpenStreetMap</strong> — 在线瓦片服务</li>
 </ul>
 
 <p><strong>2. Firebase Crashlytics</strong></p>
-<p>本应用使用 Firebase Crashlytics 收集应用崩溃信息以改进稳定性。收集内容包括崩溃堆栈信息、设备型号和操作系统版本。<strong>此功能仅在您明确同意隐私政策后才会启用。</strong>您可以随时在应用设置中关闭数据收集。请参阅 <a href="https://firebase.google.com/support/privacy">Firebase 数据隐私</a>。</p>
+<p>在您同意本隐私政策后可收集崩溃堆栈、设备型号与系统版本；可在「关于与隐私」中关闭。</p>
 
-<p><strong>3. AI 训练计划生成</strong></p>
-<p>本应用支持通过云端 AI 服务（Firebase Vertex AI 或兼容 OpenAI 的服务）生成个性化训练计划。在此过程中，您的训练偏好和历史数据摘要会发送至相应的 AI 服务进行处理。请参阅相关服务的隐私政策。</p>
+<p><strong>3. 云端 AI（训练计划）</strong></p>
+<p>在您另行同意 AI 训练协议后，身体画像、骑行聚合摘要（不含原始 GPS 轨迹）及计划上下文可能发送至 Firebase Vertex AI 或您配置的兼容 API。</p>
+
+<p><strong>4. 云端 AI（姿势分析，可选）</strong></p>
+<p>若您启用云端姿势分析，单张关键帧截图与姿势指标可能发送至 Firebase Vertex AI 或您配置的第三方 API。</p>
+
+<p><strong>5. 远程语音教练 TTS（可选）</strong></p>
+<p>若您配置远程 TTS API Key，教练播报文案将发送至对应接口（默认小米 MiMo API）合成语音，音频缓存于本机。</p>
+
+<p><strong>6. Google Drive</strong></p>
+<p>可选：登录后将加密备份上传至您个人的 Google Drive。</p>
 
 <h2>三、数据存储与安全</h2>
-
 <ul>
-    <li>骑行记录、训练计划、传感器数据等核心数据均存储在设备本地的 SQLite 数据库中</li>
-    <li>应用偏好设置存储在设备的 SharedPreferences 中</li>
-    <li>如您使用 Google Drive 备份功能，数据会以加密压缩包的形式上传至您的个人 Google Drive 账户</li>
-    <li>Release 版本使用 R8 代码压缩与混淆；API 密钥通过构建配置与加密存储保护</li>
+    <li>核心数据存储于本地 SQLite 数据库</li>
+    <li>敏感 API Key 使用加密存储（如适用）</li>
+    <li>Release 版本启用 R8 混淆</li>
 </ul>
 
 <h2>四、权限说明</h2>
-
-<p>本应用可能请求以下设备权限：</p>
 <ul>
-    <li><strong>位置权限（前台）</strong>：用于骑行轨迹记录和地图定位；骑行中通过前台服务持续定位，不申请后台定位权限</li>
-    <li><strong>蓝牙权限</strong>：用于连接心率带、踏频器等外部传感器</li>
-    <li><strong>相机权限</strong>：用于骑行姿态分析</li>
-    <li><strong>日历权限</strong>：用于识别节假日以优化训练计划</li>
-    <li><strong>通知权限</strong>：用于骑行中的语音提醒和训练通知</li>
-    <li><strong>Health Connect 权限</strong>：用于读取健康数据以评估疲劳水平</li>
+    <li><strong>位置（前台）</strong> — 骑行轨迹与地图；骑行中使用前台服务，不申请后台定位</li>
+    <li><strong>蓝牙</strong> — 连接外设传感器</li>
+    <li><strong>通知</strong> — 骑行前台服务状态</li>
+    <li><strong>相机</strong> — 实时姿势教练与本地姿态检测</li>
+    <li><strong>日历</strong> — 可选节假日识别</li>
+    <li><strong>Health Connect</strong> — 可选疲劳分析（只读）</li>
 </ul>
-<p>所有权限均在使用相关功能时按需请求，您可以随时在系统设置中撤销。</p>
 
 <h2>五、您的权利</h2>
-
 <ul>
-    <li>您可以随时在应用内查看所有骑行记录和训练数据</li>
-    <li>您可以在应用内导出或<a href="data-deletion.html">删除本机全部数据</a></li>
-    <li>您可以关闭崩溃报告、撤回 AI 训练协议或整体隐私同意</li>
-    <li>您可以撤销任何已授予的系统权限</li>
-    <li>卸载本应用将删除设备上的所有本地数据（不含 Google Drive 备份）</li>
+    <li>在应用内查看、导出或<a href="data-deletion.html">删除本机数据</a></li>
+    <li>关闭崩溃报告、撤回 AI 训练协议或整体隐私同意</li>
+    <li>在系统设置中随时撤销权限</li>
 </ul>
 
 <h2>六、儿童隐私</h2>
-<p>本应用不面向 13 周岁以下的儿童。我们不会故意收集儿童的个人信息。</p>
+<p>本应用不面向 13 周岁以下儿童。</p>
 
-<h2>七、隐私政策的变更</h2>
-<p>我们可能会不定期更新本隐私政策。更新后的政策将在应用内和此页面上发布，建议您定期查阅。</p>
+<h2>七、政策变更</h2>
+<p>我们可能更新本政策，更新版本将发布于此页面。</p>
 
 <div class="contact">
     <h2>八、联系我们</h2>
-    <p>如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：</p>
     <p>项目主页：<a href="https://github.com/taoge/RideGuide">https://github.com/taoge/RideGuide</a></p>
+    <p>或通过应用商店开发者联系邮箱（见 Play 商店详情页）。</p>
 </div>
 
 </body>
