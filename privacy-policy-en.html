@@ -5,70 +5,187 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RideGuide - Privacy Policy</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: #fafafa; }
-        h1 { font-size: 28px; margin-bottom: 8px; }
-        h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-        p, li { margin-bottom: 10px; }
-        ul { margin-left: 24px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fafafa;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; color: #1a1a1a; }
+        .update-date { color: #888; font-size: 14px; margin-bottom: 32px; }
+        h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #1a1a1a; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        h3 { font-size: 16px; margin-top: 20px; margin-bottom: 8px; color: #1a1a1a; }
+        p { margin-bottom: 12px; text-align: justify; }
+        ul, ol { margin: 8px 0 16px 24px; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f2f2f2; }
+        code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 13px; }
+        .contact { background: #f0f7ff; padding: 16px; border-radius: 8px; margin-top: 32px; }
+        .contact a { color: #0066cc; }
+        .frozen { background: #fff7e6; border-left: 4px solid #f0a020; padding: 12px 14px; margin: 16px 0; }
         a { color: #0066cc; }
     </style>
 </head>
 <body>
+
 <h1>RideGuide Privacy Policy</h1>
-<p>Last updated: June 11, 2026</p>
+<p class="update-date">Last updated: December 18, 2026 &nbsp;|&nbsp; Effective: December 18, 2026</p>
 <p><a href="privacy-policy.html">中文</a> &nbsp;|&nbsp; <a href="data-deletion-en.html">Data deletion</a></p>
 
-<p>RideGuide is developed by taoge. This policy explains what we collect, how we use it, and your choices. RideGuide is a fitness and cycling companion app, <strong>not a medical device</strong> and does not provide medical diagnosis or treatment.</p>
+<p>RideGuide (the "app") is developed by taoge. It is a cycling and fitness companion, <strong>not a medical device</strong>, and provides no diagnosis or treatment. This policy lists what version 1.0 handles, which data leaves your device, where it goes, and how to delete it.</p>
 
-<h2>1. Information we collect</h2>
-<p><strong>Ride &amp; motion data</strong> — GPS, distance, speed, power estimates, elevation: stored locally on your device by default.</p>
-<p><strong>Health &amp; sensors</strong> — BLE heart rate/cadence from paired devices; optional Health Connect sleep, HRV, and resting heart rate (read-only, with your permission, processed on-device for fatigue hints).</p>
-<p><strong>Calendar (optional)</strong> — Event titles only, to detect holidays for training scheduling when you grant <code>READ_CALENDAR</code>.</p>
-<p><strong>Camera &amp; video</strong> — Live posture coaching uses the camera on-device via ML Kit. Posture analysis from a video you pick is processed on-device. We do not upload raw video by default.</p>
-<p><strong>Weather</strong> — Approximate latitude/longitude is sent to <a href="https://open-meteo.com/">Open-Meteo</a> to show local weather during rides and training.</p>
+<h2>1. Data boundary in version 1.0</h2>
+<p>Version 1.0 has <strong>no account system</strong>: no sign-up, no sign-in, no cloud account, and no social, leaderboard, cloud backup or health-platform integration. Except for the few requests listed in section 3, your ride, sensor, training and posture data stay on this device.</p>
 
-<h2>2. Third-party services</h2>
+<h2>2. Data that stays on your device</h2>
+<table>
+    <tr>
+        <th>Data</th>
+        <th>When it is created</th>
+        <th>Where it is stored</th>
+    </tr>
+    <tr>
+        <td>GPS track, elevation, speed, distance, duration, power estimate</td>
+        <td>Recording a ride</td>
+        <td>On-device database</td>
+    </tr>
+    <tr>
+        <td>Heart rate, cadence, power</td>
+        <td>Pairing a BLE sensor</td>
+        <td>On-device database</td>
+    </tr>
+    <tr>
+        <td>Training plans, sessions, completion state</td>
+        <td>Creating or finishing training</td>
+        <td>On-device database</td>
+    </tr>
+    <tr>
+        <td>Posture metrics and key-frame image (processed on-device by MediaPipe)</td>
+        <td>Using live posture coaching</td>
+        <td>On-device database</td>
+    </tr>
+    <tr>
+        <td>Gym logs, weight log, body profile, settings</td>
+        <td>Using those features</td>
+        <td>On-device database and preference files</td>
+    </tr>
+</table>
+<p>This data is never uploaded automatically; it leaves the device only when you explicitly export or share it in the app.</p>
+
+<h2>3. Data that leaves your device</h2>
+<p>Version 1.0 makes only the four kinds of requests below, all tied to your explicit action or to baseline service integrity checks.</p>
+
+<table>
+    <tr>
+        <th>Data</th>
+        <th>Trigger</th>
+        <th>Recipient</th>
+    </tr>
+    <tr>
+        <td>Training plan context: age, gender, resting/max heart rate, weight, experience level, training days per week, historical ride baseline (speed and heart-rate percentiles, estimated FTP, Z2 minutes), commute route summary (distance/elevation/slope), calendar holidays and available time slots, recent session status</td>
+        <td>After you accept the AI online-features terms and explicitly generate or reword a plan</td>
+        <td>Firebase AI Logic → Google Vertex AI (Gemini)</td>
+    </tr>
+    <tr>
+        <td>Crash stack trace, device model, OS version, app version</td>
+        <td>On a crash, only after you accept this policy and while crash reporting stays enabled in About &amp; Privacy</td>
+        <td>Firebase Crashlytics</td>
+    </tr>
+    <tr>
+        <td>Approximate latitude/longitude (weather lookup)</td>
+        <td>Opening weather</td>
+        <td>Open-Meteo</td>
+    </tr>
+    <tr>
+        <td>Year + country/region code (public holidays)</td>
+        <td>Holiday lookup when generating a plan</td>
+        <td>holiday-cn / Nager.Date</td>
+    </tr>
+    <tr>
+        <td>App and device integrity verdict</td>
+        <td>Requests to Firebase services</td>
+        <td>Google Play Integrity → Firebase App Check</td>
+    </tr>
+</table>
+
+<h2>4. Capabilities not enabled in 1.0</h2>
+<div class="frozen">
+    <p>The features below are <strong>not enabled</strong> in version 1.0 and collect, upload or display no related data. They are listed so you know what a future version could involve; before enabling any of them we will update this policy, change the date above, and ask for consent again in the app.</p>
+</div>
 <ul>
-    <li><strong>Maps (your choice)</strong> — AMap, Baidu Maps, Google Maps, or OpenStreetMap tiles. Map providers may receive device/network/location data per their policies:
-        <a href="https://lbs.amap.com/pages/privacy/">AMap</a>,
-        <a href="https://map.baidu.com/zt/qudao/newfengchao/2014html/privacy.html">Baidu</a>,
-        <a href="https://policies.google.com/privacy">Google</a>.</li>
-    <li><strong>Firebase Crashlytics</strong> — Crash stack traces, device model, and OS version after you agree to this policy; can be disabled in About &amp; Privacy.</li>
-    <li><strong>Cloud AI (training plans)</strong> — After separate AI training terms consent, aggregated body profile, ride summaries (no raw GPS tracks), and plan context may be sent to Firebase Vertex AI or a compatible API you configure.</li>
-    <li><strong>Cloud AI (posture, optional)</strong> — If you enable cloud posture analysis, a single key-frame image plus pose metrics may be sent to Firebase Vertex AI or a third-party API you configure.</li>
-    <li><strong>Remote voice coach TTS (optional)</strong> — If you configure a remote TTS API key, coaching phrase text is sent to that endpoint (default: Xiaomi MiMo API) to synthesize speech; audio is cached on-device.</li>
-    <li><strong>Google Drive</strong> — Optional encrypted backup to your own Google account when you sign in.</li>
+    <li><strong>Group rides and live location sharing</strong> (including "nearby group rides") — not enabled. No live coordinates are uploaded.</li>
+    <li><strong>Weekly leaderboard</strong> — not enabled. No display name, photo URL, weekly distance or duration is uploaded.</li>
+    <li><strong>Community GPX sharing</strong> — not enabled. No route file is uploaded to cloud storage.</li>
+    <li><strong>Google Drive cloud backup</strong> — not enabled. The app does not read or write your Drive app data folder; backup and restore work locally on the device only.</li>
+    <li><strong>Health Connect integration</strong> — not enabled. The manifest declares no Health Connect permission, no resting heart rate, heart-rate variability or sleep data is read, and no related entry appears in the UI.</li>
+    <li><strong>Cloud posture analysis</strong> — not enabled. Posture analysis runs entirely on-device; no metrics or key frames are uploaded.</li>
+    <li><strong>Google Sign-In</strong> — not enabled. The app does not request Google account information.</li>
 </ul>
 
-<h2>3. Storage &amp; security</h2>
+<h2>5. Cloud AI (Vertex AI)</h2>
+<p>Only after you accept the AI online-features terms in the app and explicitly tap to generate or reword a plan does the app send the training plan context from section 3 to Firebase AI Logic, processed by Google Vertex AI Gemini models that return the plan or copy suggestion. Raw GPS tracks, posture key frames and raw sensor data are never uploaded. Requests are processed by Google under its Cloud / Gemini API terms. Revoking the AI terms or clearing cloud AI settings stops further requests.</p>
+
+<h2>6. Crash reporting</h2>
+<p>Firebase Crashlytics collects crash stack traces, device model, OS version, app version and error logs only after you accept this policy and while crash reporting stays enabled in About &amp; Privacy. Logs may contain device state but never Authorization headers, images or GPS coordinates.</p>
+
+<h2>7. Weather lookups</h2>
+<p>Opening weather sends the approximate latitude/longitude of your current location to Open-Meteo to fetch the forecast. No account information or track is sent.</p>
+
+<h2>8. App Check and device integrity</h2>
+<p>The app uses Firebase App Check with Google Play Integrity to verify that requests come from an unmodified, genuine install. The check sends the app signature and a device integrity verdict to Google; it does not include ride data.</p>
+
+<h2>9. Permissions</h2>
 <ul>
-    <li>Core ride and training data is stored in a local SQLite database.</li>
-    <li>Preferences use SharedPreferences; sensitive API keys use encrypted storage where applicable.</li>
-    <li>Release builds use R8 shrinking/obfuscation.</li>
+    <li><strong>Location (foreground only)</strong> — ride tracking and map positioning; rides use a foreground service and the app does not request background location.</li>
+    <li><strong>Bluetooth</strong> — heart rate, cadence and power sensors.</li>
+    <li><strong>Notifications</strong> — ride foreground service status.</li>
+    <li><strong>Camera</strong> — live posture coaching; MediaPipe processes frames on-device and nothing is uploaded or saved to your gallery.</li>
+</ul>
+<p>The app does <strong>not</strong> request calendar permission and never reads your system calendar: holidays come from the public-holiday services listed below. The app does not use Health Connect permissions. You can revoke any of the permissions above in system settings at any time; the related feature stops working after revocation.</p>
+
+<h2>10. Third-party services</h2>
+<ul>
+    <li><strong>Google Firebase</strong> (AI Logic, Crashlytics, App Check) — <a href="https://firebase.google.com/support/privacy">Firebase privacy</a></li>
+    <li><strong>Google Vertex AI / Gemini</strong> — <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud data processing terms</a></li>
+    <li><strong>Google Play Integrity</strong> — <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
+    <li><strong>Maps</strong>: Google Maps in the international build — <a href="https://policies.google.com/privacy">Google privacy policy</a>; AMap provides maps and location in the domestic build.</li>
+    <li><strong>Open-Meteo</strong> (weather) — <a href="https://open-meteo.com/en/terms">terms</a></li>
+    <li><strong>Public holidays</strong>: holiday-cn for mainland China and the Nager.Date public-holiday API elsewhere; only the year and country/region code are sent, never location or personal identifiers.</li>
 </ul>
 
-<h2>4. Permissions</h2>
+<h2>11. Retention and deletion</h2>
 <ul>
-    <li><strong>Location (foreground)</strong> — Ride tracking and maps; continuous tracking during rides uses a foreground service. We do <strong>not</strong> request background location.</li>
-    <li><strong>Bluetooth</strong> — External sensors.</li>
-    <li><strong>Notifications</strong> — Ride session foreground status.</li>
-    <li><strong>Camera</strong> — Live posture coaching and on-device pose detection.</li>
-    <li><strong>Calendar</strong> — Optional holiday detection for training.</li>
-    <li><strong>Health Connect</strong> — Optional fatigue analysis (read-only).</li>
+    <li>On-device data: until you delete it in the app, clear app data, or uninstall.</li>
+    <li>Crashlytics logs: rolling 90-day retention, the Firebase default.</li>
+    <li>Requests already sent to Google Vertex AI: retained under Google Cloud terms; the app keeps no copy.</li>
+</ul>
+<p>See <a href="data-deletion-en.html">Data deletion</a> for the steps, including a web route that works without installing the app.</p>
+
+<h2>12. Your rights</h2>
+<ul>
+    <li>View, export and delete on-device data in the app.</li>
+    <li>Turn off crash reporting, revoke AI terms, or revoke overall privacy consent in About &amp; Privacy.</li>
+    <li>Revoke permissions anytime in system settings.</li>
+    <li>Submit a data deletion request through the web route in <a href="data-deletion-en.html">Data deletion</a>.</li>
 </ul>
 
-<h2>5. Your rights</h2>
-<ul>
-    <li>View, export, or <a href="data-deletion-en.html">delete local data</a> in the app.</li>
-    <li>Disable crash reporting, revoke AI terms, or revoke overall privacy consent.</li>
-    <li>Revoke system permissions anytime in device settings.</li>
-    <li>Delete Google Drive backups separately on the Backup screen.</li>
-</ul>
+<h2>13. Children</h2>
+<p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
 
-<h2>6. Children</h2>
-<p>Not directed at children under 13.</p>
+<h2>14. Policy changes</h2>
+<p>Updates are published on this page with a new date. If a new data use is introduced, the app asks for consent again.</p>
 
-<h2>7. Contact</h2>
-<p><a href="https://github.com/taoge/RideGuide/issues">GitHub Issues</a> or the developer email on the Play Store listing.</p>
+<div class="contact">
+    <h2>15. Contact</h2>
+    <p>Questions and requests: <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a></p>
+    <p>For data deletion, use the in-app or web route described in <a href="data-deletion-en.html">Data deletion</a>.</p>
+</div>
+
 </body>
 </html>

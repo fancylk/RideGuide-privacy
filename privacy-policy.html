@@ -18,103 +18,173 @@
         h1 { font-size: 28px; margin-bottom: 8px; color: #1a1a1a; }
         .update-date { color: #888; font-size: 14px; margin-bottom: 32px; }
         h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #1a1a1a; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        h3 { font-size: 16px; margin-top: 20px; margin-bottom: 8px; color: #1a1a1a; }
         p { margin-bottom: 12px; text-align: justify; }
-        ul { margin: 8px 0 16px 24px; }
+        ul, ol { margin: 8px 0 16px 24px; }
         li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f2f2f2; }
+        code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 13px; }
         .contact { background: #f0f7ff; padding: 16px; border-radius: 8px; margin-top: 32px; }
         .contact a { color: #0066cc; }
+        .frozen { background: #fff7e6; border-left: 4px solid #f0a020; padding: 12px 14px; margin: 16px 0; }
+        a { color: #0066cc; }
     </style>
 </head>
 <body>
 
 <h1>RideGuide 隐私政策</h1>
-<p class="update-date">最后更新：2026 年 6 月 11 日 &nbsp;|&nbsp; 生效日期：2026 年 6 月 11 日</p>
+<p class="update-date">最后更新：2026 年 12 月 18 日 &nbsp;|&nbsp; 生效日期：2026 年 12 月 18 日</p>
 <p><a href="privacy-policy-en.html">English</a> &nbsp;|&nbsp; <a href="data-deletion.html">数据删除说明</a></p>
 
-<p>RideGuide（以下简称「本应用」）由 taoge（以下简称「我们」）开发和运营。本应用是骑行与健身辅助工具，<strong>不是医疗器械</strong>，不提供医疗诊断或治疗。本政策说明我们如何收集、使用、存储和保护您的信息。</p>
+<p>RideGuide（以下简称「本应用」）由 taoge 开发。本应用是骑行与健身辅助工具，<strong>不是医疗器械</strong>，不提供医疗诊断或治疗。本政策逐项说明 1.0 版本处理哪些数据、哪些数据会离开设备、发往何处，以及如何删除。</p>
 
-<h2>一、我们收集的信息</h2>
+<h2>一、1.0 版本的数据边界</h2>
+<p>1.0 版本<strong>不提供账号体系</strong>：无需注册或登录，不建立云端账号，也没有社交、排行榜、云端备份或健康平台接入。除下文第三节列出的少数请求外，你的骑行、传感器、训练与姿态数据只保存在这台设备上。</p>
 
-<p><strong>1. 骑行与运动数据</strong></p>
+<h2>二、仅保存在本机的数据</h2>
+<table>
+    <tr>
+        <th>数据</th>
+        <th>何时产生</th>
+        <th>存放位置</th>
+    </tr>
+    <tr>
+        <td>GPS 轨迹、海拔、速度、距离、时长、功率估算</td>
+        <td>记录骑行</td>
+        <td>本机数据库</td>
+    </tr>
+    <tr>
+        <td>心率、踏频、功率</td>
+        <td>连接 BLE 传感器</td>
+        <td>本机数据库</td>
+    </tr>
+    <tr>
+        <td>训练计划、课表、完成情况</td>
+        <td>生成或完成训练</td>
+        <td>本机数据库</td>
+    </tr>
+    <tr>
+        <td>姿态分析指标与关键帧图（MediaPipe 在设备内处理）</td>
+        <td>使用实时姿势教练</td>
+        <td>本机数据库</td>
+    </tr>
+    <tr>
+        <td>力量训练记录、体重记录、身体档案、设置</td>
+        <td>使用相应功能</td>
+        <td>本机数据库与偏好文件</td>
+    </tr>
+</table>
+<p>本机数据不会自动上传；只有你在应用内主动导出或分享时，文件才会离开设备。</p>
+
+<h2>三、会离开设备的数据</h2>
+<p>1.0 版本仅有以下四类请求会离开设备，且都与你的主动操作或基础服务校验相关。</p>
+
+<table>
+    <tr>
+        <th>数据</th>
+        <th>触发条件</th>
+        <th>接收方</th>
+    </tr>
+    <tr>
+        <td>训练计划上下文：年龄、性别、静息/最大心率、体重、经验水平、每周训练天数、历史骑行基线（速度与心率分位、估算 FTP、Z2 分钟）、通勤路线摘要（距离/爬升/坡度）、日历节假日与可用时段、近期课次状态</td>
+        <td>你在接受 AI 联网条款后，主动生成或改写训练计划</td>
+        <td>Firebase AI Logic → Google Vertex AI（Gemini）</td>
+    </tr>
+    <tr>
+        <td>崩溃堆栈、设备型号、系统版本、应用版本</td>
+        <td>发生崩溃时，且你已同意本政策、未在「关于与隐私」关闭崩溃报告</td>
+        <td>Firebase Crashlytics</td>
+    </tr>
+    <tr>
+        <td>大致经纬度（用于查询天气）</td>
+        <td>打开天气</td>
+        <td>Open-Meteo</td>
+    </tr>
+    <tr>
+        <td>年份 + 国家/地区代码（用于取节假日）</td>
+        <td>生成训练计划时判断节假日</td>
+        <td>holiday-cn / Nager.Date</td>
+    </tr>
+    <tr>
+        <td>应用与设备完整性判定结果</td>
+        <td>访问 Firebase 服务时</td>
+        <td>Google Play Integrity → Firebase App Check</td>
+    </tr>
+</table>
+
+<h2>四、1.0 未启用的能力</h2>
+<div class="frozen">
+    <p>下列能力在 1.0 版本<strong>未启用</strong>，不会采集、上传或展示任何相关数据。本政策提前列出，是为了说明未来版本若启用时会涉及哪些数据；启用前我们会更新本政策、更新本页日期，并在应用内重新征求同意。</p>
+</div>
 <ul>
-    <li>GPS 定位（经纬度、海拔、速度、方向）、距离、时长、估算功率等</li>
-    <li>默认仅存储在设备本地，不上传至我们的服务器</li>
+    <li><strong>组队骑行与实时位置共享</strong>（含「附近组队」）——未启用。当前版本不会上传任何实时经纬度。</li>
+    <li><strong>周榜/排行榜</strong>——未启用。当前版本不会上传昵称、头像地址、周里程或周时长。</li>
+    <li><strong>社区 GPX 路线分享</strong>——未启用。当前版本不会上传任何路线文件到云端存储。</li>
+    <li><strong>Google Drive 云备份</strong>——未启用。当前版本不读写 Google Drive 应用数据目录；备份与恢复仅在设备本地进行。</li>
+    <li><strong>Health Connect 接入</strong>——未启用。当前版本未在清单中声明 Health Connect 权限，不读取静息心率、心率变异性或睡眠数据，界面也不提供相关入口。</li>
+    <li><strong>云端姿势分析</strong>——未启用。姿态分析全部在本机完成，不会上传指标或关键帧图像。</li>
+    <li><strong>Google 账号登录</strong>——未启用。当前版本不请求 Google 账号信息。</li>
 </ul>
 
-<p><strong>2. 健康与传感器数据</strong></p>
+<h2>五、云端 AI（Vertex AI）</h2>
+<p>仅当你先在应用内接受 AI 联网条款，并主动点击生成或改写训练计划时，本应用才会把第三节表格中的训练计划上下文发送给 Firebase AI Logic，由 Google Vertex AI 的 Gemini 模型处理并返回计划或文案建议。原始 GPS 轨迹、姿态关键帧与传感器原始数据不上传。请求由 Google 按其 Cloud / Gemini API 条款处理。撤回 AI 联网条款或清除云端 AI 设置后不再发起请求。</p>
+
+<h2>六、崩溃报告</h2>
+<p>只有在你同意本政策、且未在「关于与隐私」中关闭崩溃报告时，Firebase Crashlytics 才收集崩溃堆栈、设备型号、系统版本、应用版本与错误日志。日志可能包含设备状态，但不包含 Authorization 头、图片或 GPS 坐标。</p>
+
+<h2>七、天气查询</h2>
+<p>打开天气时，本应用把当前所在位置的大致经纬度发送给 Open-Meteo 获取预报，不发送账号信息或轨迹。</p>
+
+<h2>八、App Check 与设备完整性</h2>
+<p>本应用通过 Firebase App Check + Google Play Integrity 校验请求是否来自未被篡改的正版安装。校验过程向 Google 传递应用签名与设备完整性判定结果，不包含你的骑行数据。</p>
+
+<h2>九、权限</h2>
 <ul>
-    <li>蓝牙外设：心率、踏频</li>
-    <li>Health Connect（可选、只读）：静息心率、HRV、睡眠，用于本地疲劳建议</li>
+    <li><strong>位置（仅前台）</strong> — 记录骑行轨迹与地图定位；骑行使用前台服务，不申请后台定位。</li>
+    <li><strong>蓝牙</strong> — 连接心率、踏频、功率传感器。</li>
+    <li><strong>通知</strong> — 显示骑行前台服务状态。</li>
+    <li><strong>相机</strong> — 实时姿势教练；MediaPipe 在设备内处理画面，图像不上传、不保存到相册。</li>
+</ul>
+<p>本应用<strong>不申请日历权限</strong>，也不读取你的系统日历：节假日判断通过下方「节假日数据」接口完成。本应用不使用 Health Connect 权限；你可以随时在系统设置中撤销上述任一权限，撤销后对应功能会停止工作。</p>
+
+<h2>十、第三方服务</h2>
+<ul>
+    <li><strong>Google Firebase</strong>（AI Logic、Crashlytics、App Check）— <a href="https://firebase.google.com/support/privacy">Firebase 隐私说明</a></li>
+    <li><strong>Google Vertex AI / Gemini</strong> — <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud 数据处理条款</a></li>
+    <li><strong>Google Play Integrity</strong> — <a href="https://policies.google.com/privacy">Google 隐私政策</a></li>
+    <li><strong>地图</strong>：国际版使用 Google Maps — <a href="https://policies.google.com/privacy">Google 隐私政策</a>；国内版使用高德地图提供地图与定位。</li>
+    <li><strong>Open-Meteo</strong>（天气）— <a href="https://open-meteo.com/en/terms">使用条款</a></li>
+    <li><strong>节假日数据</strong>：中国大陆使用 holiday-cn、其他国家/地区使用 Nager.Date 公共假日接口，只发送年份与国家/地区代码，不发送位置或个人标识。</li>
 </ul>
 
-<p><strong>3. 日历数据（可选）</strong></p>
-<p>在您授权后，仅读取日历事件标题以识别节假日，优化训练安排。</p>
-
-<p><strong>4. 相机与视频</strong></p>
-<p>实时姿势教练在设备上使用 ML Kit 处理相机画面。您从相册选择的骑行视频在本地分析；默认不上传原始视频。</p>
-
-<p><strong>5. 天气</strong></p>
-<p>为显示骑行与训练天气，会将大致经纬度发送至 <a href="https://open-meteo.com/">Open-Meteo</a>。</p>
-
-<h2>二、第三方服务</h2>
-
-<p><strong>1. 地图服务（取决于您的设置）</strong></p>
+<h2>十一、保留期与删除</h2>
 <ul>
-    <li><strong>高德地图</strong> — <a href="https://lbs.amap.com/pages/privacy/">隐私政策</a></li>
-    <li><strong>百度地图</strong> — <a href="https://map.baidu.com/zt/qudao/newfengchao/2014html/privacy.html">隐私政策</a></li>
-    <li><strong>Google Maps</strong> — <a href="https://policies.google.com/privacy">Google 隐私政策</a></li>
-    <li><strong>OpenStreetMap</strong> — 在线瓦片服务</li>
+    <li>本机数据：保留到你在应用内删除、清除应用数据或卸载应用。</li>
+    <li>Crashlytics 崩溃日志：按 Firebase 默认保留期（90 天）滚动清理。</li>
+    <li>已发送给 Google Vertex AI 的请求：按 Google Cloud 条款保留，本应用不保留副本。</li>
+</ul>
+<p>删除方式见<a href="data-deletion.html">数据删除说明</a>，其中包含不安装本应用也能提交请求的网页入口。</p>
+
+<h2>十二、你的权利</h2>
+<ul>
+    <li>在应用内查看、导出、删除本机数据。</li>
+    <li>在「关于与隐私」关闭崩溃报告、撤回 AI 联网条款或撤回整体隐私同意。</li>
+    <li>在系统设置中随时撤销权限。</li>
+    <li>通过<a href="data-deletion.html">数据删除说明</a>中的网页入口提交数据删除请求。</li>
 </ul>
 
-<p><strong>2. Firebase Crashlytics</strong></p>
-<p>在您同意本隐私政策后可收集崩溃堆栈、设备型号与系统版本；可在「关于与隐私」中关闭。</p>
+<h2>十三、儿童隐私</h2>
+<p>本应用不面向 13 周岁以下儿童，也不会有意收集其数据。</p>
 
-<p><strong>3. 云端 AI（训练计划）</strong></p>
-<p>在您另行同意 AI 训练协议后，身体画像、骑行聚合摘要（不含原始 GPS 轨迹）及计划上下文可能发送至 Firebase Vertex AI 或您配置的兼容 API。</p>
-
-<p><strong>4. 云端 AI（姿势分析，可选）</strong></p>
-<p>若您启用云端姿势分析，单张关键帧截图与姿势指标可能发送至 Firebase Vertex AI 或您配置的第三方 API。</p>
-
-<p><strong>5. 远程语音教练 TTS（可选）</strong></p>
-<p>若您配置远程 TTS API Key，教练播报文案将发送至对应接口（默认小米 MiMo API）合成语音，音频缓存于本机。</p>
-
-<p><strong>6. Google Drive</strong></p>
-<p>可选：登录后将加密备份上传至您个人的 Google Drive。</p>
-
-<h2>三、数据存储与安全</h2>
-<ul>
-    <li>核心数据存储于本地 SQLite 数据库</li>
-    <li>敏感 API Key 使用加密存储（如适用）</li>
-    <li>Release 版本启用 R8 混淆</li>
-</ul>
-
-<h2>四、权限说明</h2>
-<ul>
-    <li><strong>位置（前台）</strong> — 骑行轨迹与地图；骑行中使用前台服务，不申请后台定位</li>
-    <li><strong>蓝牙</strong> — 连接外设传感器</li>
-    <li><strong>通知</strong> — 骑行前台服务状态</li>
-    <li><strong>相机</strong> — 实时姿势教练与本地姿态检测</li>
-    <li><strong>日历</strong> — 可选节假日识别</li>
-    <li><strong>Health Connect</strong> — 可选疲劳分析（只读）</li>
-</ul>
-
-<h2>五、您的权利</h2>
-<ul>
-    <li>在应用内查看、导出或<a href="data-deletion.html">删除本机数据</a></li>
-    <li>关闭崩溃报告、撤回 AI 训练协议或整体隐私同意</li>
-    <li>在系统设置中随时撤销权限</li>
-</ul>
-
-<h2>六、儿童隐私</h2>
-<p>本应用不面向 13 周岁以下儿童。</p>
-
-<h2>七、政策变更</h2>
-<p>我们可能更新本政策，更新版本将发布于此页面。</p>
+<h2>十四、政策变更</h2>
+<p>本政策更新后发布在本页面并更新顶部日期；涉及新增数据用途时，会在应用内重新征求同意。</p>
 
 <div class="contact">
-    <h2>八、联系我们</h2>
-    <p>项目主页：<a href="https://github.com/taoge/RideGuide">https://github.com/taoge/RideGuide</a></p>
-    <p>或通过应用商店开发者联系邮箱（见 Play 商店详情页）。</p>
+    <h2>十五、联系我们</h2>
+    <p>问题与请求请提交至：<a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a></p>
+    <p>数据删除请求请按<a href="data-deletion.html">数据删除说明</a>选择应用内入口或网页入口。</p>
 </div>
 
 </body>

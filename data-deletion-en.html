@@ -5,46 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RideGuide - Data Deletion</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: #fafafa; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; line-height: 1.8; color: #333; max-width: 800px; margin: 0 auto; padding: 40px 20px; background: #fafafa; }
         h1 { font-size: 28px; margin-bottom: 8px; }
+        .update-date { color: #888; font-size: 14px; margin-bottom: 24px; }
         h2 { font-size: 20px; margin-top: 28px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        h3 { font-size: 16px; margin-top: 18px; }
         p, li { margin-bottom: 10px; }
         ul, ol { margin-left: 24px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #f2f2f2; }
+        code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 13px; }
         a { color: #0066cc; }
+        .notice { background: #fff7e6; border-left: 4px solid #f0a020; padding: 12px 14px; margin: 16px 0; }
     </style>
 </head>
 <body>
 <h1>RideGuide Data Deletion</h1>
-<p>Last updated: June 11, 2026</p>
+<p class="update-date">Last updated: December 18, 2026</p>
+<p><a href="data-deletion.html">中文</a> &nbsp;|&nbsp; <a href="privacy-policy-en.html">Privacy Policy</a></p>
 
-<h2>1. Delete data on this device (in-app)</h2>
-<ol>
-    <li>Open RideGuide → <strong>Me</strong> → <strong>About &amp; Privacy</strong></li>
-    <li>Tap <strong>Delete all data on this device</strong></li>
-    <li>Confirm to clear local rides, training plans, posture analysis, preferences, and sign out of Google</li>
-</ol>
-<p>This does <strong>not</strong> remove Google Drive backup files or data already sent to third-party AI/TTS providers before deletion.</p>
+<p>RideGuide 1.0 <strong>creates no account</strong> and holds no cloud account data. Ride, sensor, training, posture and gym data stay on your device. Here is how to delete it.</p>
 
-<h2>2. Delete Google Drive backups</h2>
+<h2>1. Delete on-device data (in the app, recommended)</h2>
 <ol>
-    <li>Open RideGuide → <strong>Backup &amp; Restore</strong></li>
-    <li>Delete individual backups, or manage App Data in <a href="https://drive.google.com">Google Drive</a> after signing out</li>
+    <li>Open RideGuide → <strong>Me</strong> → <strong>About &amp; Privacy</strong>.</li>
+    <li>Tap <strong>Delete all data on this device</strong>.</li>
+    <li>Confirm to clear local rides and track points, training plans, posture analysis, gym logs, body profile, preferences, and the local health cache database.</li>
 </ol>
 
-<h2>3. Revoke AI, TTS, and crash reporting</h2>
+<p>What is removed:</p>
+<table>
+    <tr><th>Location</th><th>Content</th></tr>
+    <tr><td>On-device database</td><td>Rides and track points, training plans and sessions, posture results, gym logs, weight log</td></tr>
+    <tr><td>Local health cache</td><td>Health data previously synced to this device</td></tr>
+    <tr><td>Preferences</td><td>Body profile, ride and reminder settings, map and display settings, privacy consent state</td></tr>
+    <tr><td>Local files</td><td>Bike photo, exported temp files, encrypted third-party AI / TTS keys</td></tr>
+</table>
+
+<div class="notice">
+    This cannot be undone, and it does not cover crash logs — those carry no account identifier, see section 3.
+</div>
+
+<h2>2. There is no account to delete in 1.0</h2>
+<p>Version 1.0 offers no sign-up, sign-in or Google account link, so there is no "delete account" step and no user data in Firestore, Cloud Storage, leaderboards or Google Drive. If a future version introduces accounts, this page will be updated before that release and an in-app deletion entry will be provided.</p>
+
+<h2>3. Crash logs (Firebase Crashlytics)</h2>
 <ul>
-    <li><strong>AI training terms</strong>: About &amp; Privacy → Revoke AI consent</li>
-    <li><strong>Cloud posture / third-party AI</strong>: Clear API keys in Tools settings or delete local data</li>
-    <li><strong>Remote TTS</strong>: Remove TTS API key in voice coach settings</li>
+    <li>To stop collection: <strong>Me</strong> → <strong>About &amp; Privacy</strong> → turn off "Send crash reports". No new crash logs are uploaded afterwards.</li>
+    <li>Crash logs already uploaded contain no account, email or device identifier, so they cannot be traced back to a person; they expire automatically under Firebase's default <strong>90-day</strong> rolling retention.</li>
+    <li>To request earlier removal, use the web route in section 5.</li>
+</ul>
+
+<h2>4. Revoke AI terms, crash reporting and privacy consent</h2>
+<ul>
+    <li><strong>AI online-features terms</strong>: About &amp; Privacy → Revoke AI terms</li>
     <li><strong>Crash reports</strong>: About &amp; Privacy → Turn off crash reporting</li>
     <li><strong>Overall privacy consent</strong>: About &amp; Privacy → Revoke privacy consent and exit</li>
 </ul>
+<p>Requests already sent to Google Vertex AI are retained under its Cloud terms; no new requests are made after revocation. After revoking consent the app returns to the first-run consent screen.</p>
 
-<h2>4. Uninstall</h2>
-<p>Uninstalling RideGuide removes all local databases and caches (cloud backups remain unless deleted separately).</p>
+<h2>5. Request deletion without installing the app (web route)</h2>
+<p>If you have uninstalled the app, or want uploaded crash logs cleared as well, submit a request through the web route below:</p>
+<ol>
+    <li>Open <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a> and choose <strong>New issue</strong>.</li>
+    <li>Use the title "Data deletion request" and simply state that you want RideGuide-related data deleted. <strong>Do not post email addresses, account details, locations or other personal data in the public issue.</strong></li>
+    <li>We reply in that issue within <strong>7 business days</strong> with how the request is handled.</li>
+</ol>
+<p>Because 1.0 has no account, what can be handled remotely is limited to crash logs and third-party AI requests that carry no account identifier. On-device data must be deleted on the device as described in section 1.</p>
 
-<h2>5. Contact</h2>
-<p>For help, open a <a href="https://github.com/taoge/RideGuide/issues">GitHub Issue</a> or use the developer contact email on the Play Store listing.</p>
+<h2>6. Uninstall</h2>
+<p>Uninstalling removes local databases, the health cache and preferences. Export your rides first if you want to keep them.</p>
+
+<h2>7. Contact</h2>
+<p><a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a></p>
 
 <p><a href="privacy-policy-en.html">Back to privacy policy</a></p>
 </body>
