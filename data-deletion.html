@@ -18,33 +18,41 @@
         code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 13px; }
         a { color: #0066cc; }
         .notice { background: #fff7e6; border-left: 4px solid #f0a020; padding: 12px 14px; margin: 16px 0; }
+        .mail { background: #f0f7ff; padding: 16px; border-radius: 8px; margin: 16px 0; }
     </style>
 </head>
 <body>
 <h1>RideGuide 数据删除说明</h1>
-<p class="update-date">最后更新：2026 年 12 月 18 日</p>
+<p class="update-date">政策版本：v1.0.1 &nbsp;|&nbsp; 最后更新：2026 年 12 月 25 日</p>
 <p><a href="data-deletion-en.html">English</a> &nbsp;|&nbsp; <a href="privacy-policy.html">隐私政策</a></p>
 
-<p>RideGuide 1.0 <strong>不创建账号</strong>，也没有云端账号数据。你的骑行、传感器、训练、姿态与力量训练数据都保存在本机，删除方式如下。</p>
+<p>RideGuide 1.0 <strong>不创建账号</strong>，也没有云端账号数据。你的骑行、传感器、训练、姿态与力量训练数据都保存在本机，删除方式如下。数据控制者为独立开发者赵涛（中国杭州，RideGuide 的独立开发者）。</p>
 
 <h2>一、删除本机数据（应用内，推荐）</h2>
 <ol>
     <li>打开 RideGuide → <strong>我</strong> → <strong>关于与隐私</strong>。</li>
     <li>点击 <strong>删除本机全部数据</strong>。</li>
-    <li>确认后清除本机骑行、轨迹点、训练计划、姿态分析、力量训练数据、身体档案与偏好设置，并删除本机健康缓存库。</li>
+    <li>确认后清除本机的骑行、训练、姿态分析、力量训练、身体档案与偏好设置。</li>
 </ol>
 
 <p>删除范围对照：</p>
 <table>
     <tr><th>位置</th><th>删除内容</th></tr>
-    <tr><td>本机数据库</td><td>骑行记录与轨迹点、训练计划与课表、姿态分析结果、力量训练记录、体重记录</td></tr>
-    <tr><td>本机健康缓存库</td><td>已同步到本机的健康数据缓存</td></tr>
-    <tr><td>偏好设置</td><td>身体档案、骑行与提醒设置、地图与显示设置、隐私同意状态</td></tr>
-    <tr><td>本机文件</td><td>车辆照片、导出的临时文件、加密保存的第三方 AI / TTS Key</td></tr>
+    <tr><td>本机数据库</td><td>骑行记录与轨迹点、通勤路线模板、训练计划与课表、姿态分析结果、力量训练记录、体重记录</td></tr>
+    <tr><td>偏好设置</td><td>身体档案、骑行与提醒设置、地图与显示设置、语音教练设置、隐私同意状态</td></tr>
+    <tr><td>本机文件</td><td>车辆照片、应用生成的缓存与临时文件、加密保存的第三方 AI 密钥</td></tr>
 </table>
 
+<h3>不在删除范围的内容</h3>
+<ul>
+    <li><strong>你自行导出的文件</strong>：你在应用内导出或分享到相册、下载目录、其他应用的 GPX / CSV / 图片等文件，以及你发送给他人的副本，都不在本操作范围内，需要你自行删除。</li>
+    <li><strong>已上传的崩溃日志</strong>：不含账号标识，无法按用户定位，只能按 90 天保留期自动过期，或按第三节、第五节处理。</li>
+    <li><strong>Android 系统备份中的偏好设置</strong>：若你开启了系统备份，身体档案与设置可能已进入你自己 Google 账号的备份空间，需在系统备份设置中清除（见隐私政策第二节）。</li>
+    <li><strong>已发送给第三方的请求</strong>：例如已提交给 Google Vertex AI 的请求，按其 Cloud 条款保留，本应用不保留副本。</li>
+</ul>
+
 <div class="notice">
-    该操作不可撤销，且不会影响下方「崩溃日志」——崩溃日志不含账号标识，删除方式见第三节。
+    该操作不可撤销。崩溃日志与上述范围外的内容不受影响，处理方式见下文。
 </div>
 
 <h2>二、1.0 没有账号，无需删除账号</h2>
@@ -53,8 +61,9 @@
 <h2>三、崩溃日志（Firebase Crashlytics）</h2>
 <ul>
     <li>关闭方式：<strong>我</strong> → <strong>关于与隐私</strong> → 关闭「发送崩溃报告」。关闭后不再上传新的崩溃日志。</li>
-    <li>已上传的崩溃日志不含账号、邮箱或设备标识，无法按用户定位；它们按 Firebase 默认的 <strong>90 天</strong>滚动保留期自动删除。</li>
-    <li>如需提前清理，可通过第五节的网页入口提出请求。</li>
+    <li>已上传的崩溃日志<strong>不含账号、邮箱或广告标识</strong>，但携带一个<strong>随机生成的 Firebase 安装 ID</strong>——它只用于把同一安装的多次崩溃归并统计，不是设备标识，也不能反查到你的身份。</li>
+    <li>这些日志按 Firebase 默认的 <strong>90 天</strong>滚动保留期自动删除。</li>
+    <li>如需提前清理，可按第五节的邮箱提出请求，并在邮件中说明崩溃发生的大致日期与设备型号以便定位。</li>
 </ul>
 
 <h2>四、撤回 AI 联网条款、崩溃报告与隐私同意</h2>
@@ -65,20 +74,27 @@
 </ul>
 <p>已发送给 Google Vertex AI 的请求按其 Cloud 条款保留，撤回后不再发起新请求。撤回隐私同意后，应用会回到首次使用时的隐私同意页。</p>
 
-<h2>五、不安装应用也能提交删除请求（网页入口）</h2>
-<p>如果你已卸载应用，或希望额外清理已上传的崩溃日志，请通过下面的网页入口提交请求：</p>
-<ol>
-    <li>打开 <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a>，点击 <strong>New issue</strong>。</li>
-    <li>标题写「数据删除请求」/「Data deletion request」，正文只需说明希望删除与 RideGuide 相关的数据；<strong>不要在公开 issue 中填写邮箱、账号、位置等个人信息</strong>。</li>
-    <li>我们会在 <strong>7 个工作日</strong>内在该 issue 中回复处理方式。</li>
-</ol>
-<p>由于 1.0 不建立账号，可远程处理的范围仅为不含账号标识的崩溃日志与第三方 AI 请求，本机数据需要你在设备上按第一节删除。</p>
+<h2>五、不安装应用也能提交删除请求</h2>
+<p>如果你已卸载应用，或希望额外清理已上传的崩溃日志，请通过下面的渠道提交请求。</p>
+
+<div class="mail">
+    <p><strong>推荐方式：发送邮件至 <a href="mailto:rideguide.labs@foxmail.com">rideguide.labs@foxmail.com</a></strong></p>
+    <p>无需注册应用账号，也无需 GitHub 账号。标题写「数据删除请求」，正文只需说明希望删除与 RideGuide 相关的数据；如方便，请附上崩溃发生的大致日期与设备型号。我们会在 <strong>7 个工作日</strong>内回复处理方式。</p>
+</div>
+
+<p><strong>备选渠道</strong>：GitHub Issues — <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a>。该仓库目前未公开，若链接无法访问，请直接使用上面的邮箱；我们不会因为渠道不同而区别处理。</p>
+<p><strong>隐私提示</strong>：若你选择在公开 issue 中提问，<strong>请不要填写邮箱、账号、位置、设备标识等个人信息</strong>——公开 issue 对所有人可见。需要提供这些信息时，请改用邮箱。</p>
+
+<p>由于 1.0 不建立账号，可远程处理的范围仅为不含账号标识的崩溃日志与第三方 AI 请求；本机数据需要你在设备上按第一节删除，Android 系统备份中的偏好设置需在你自己的 Google 账号备份设置中清除。</p>
+<!-- TODO(B1): 若 fancylk/RideGuide 仓库转为公开，删去「该仓库目前未公开」提示；邮箱仍保留为主渠道。 -->
 
 <h2>六、卸载应用</h2>
-<p>卸载会删除本机数据库、健康缓存与偏好设置。卸载前若需保留骑行记录，请先在应用内导出。</p>
+<p>卸载会删除应用在本机的数据库、偏好设置与缓存目录。卸载前若需保留骑行记录，请先在应用内导出。卸载<strong>不会</strong>删除你已导出的文件，也不会清除 Android 系统备份中的偏好设置。</p>
 
 <h2>七、联系我们</h2>
-<p><a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a></p>
+<p><strong>数据控制者</strong>：赵涛，中国杭州（RideGuide 的独立开发者）</p>
+<p><strong>邮箱</strong>：<a href="mailto:rideguide.labs@foxmail.com">rideguide.labs@foxmail.com</a>（主渠道）</p>
+<p><strong>备选</strong>：<a href="https://github.com/fancylk/RideGuide/issues">GitHub Issues</a>（仓库目前未公开，可能无法访问）</p>
 
 <p><a href="privacy-policy.html">返回隐私政策</a></p>
 </body>

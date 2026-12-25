@@ -35,13 +35,14 @@
 <body>
 
 <h1>RideGuide Privacy Policy</h1>
-<p class="update-date">Last updated: December 18, 2026 &nbsp;|&nbsp; Effective: December 18, 2026</p>
+<p class="update-date">Policy version: v1.0.1 &nbsp;|&nbsp; Last updated: December 25, 2026 &nbsp;|&nbsp; Effective: December 25, 2026</p>
 <p><a href="privacy-policy.html">中文</a> &nbsp;|&nbsp; <a href="data-deletion-en.html">Data deletion</a></p>
 
-<p>RideGuide (the "app") is developed by taoge. It is a cycling and fitness companion, <strong>not a medical device</strong>, and provides no diagnosis or treatment. This policy lists what version 1.0 handles, which data leaves your device, where it goes, and how to delete it.</p>
+<p>RideGuide (the "app") is developed and operated by Zhao Tao, an independent developer based in Hangzhou, China, who is the <strong>data controller</strong> for the personal data described in this policy. The app is a cycling and fitness companion, <strong>not a medical device</strong>, and provides no diagnosis or treatment. This policy lists what version 1.0 handles, which data leaves your device, where it goes, and how to delete it.</p>
 
 <h2>1. Data boundary in version 1.0</h2>
 <p>Version 1.0 has <strong>no account system</strong>: no sign-up, no sign-in, no cloud account, and no social, leaderboard, cloud backup or health-platform integration. Except for the few requests listed in section 3, your ride, sensor, training and posture data stay on this device.</p>
+<p>Version 1.0 <strong>shows no ads</strong>, <strong>does not sell</strong> your personal data, and does not share it for advertising or profiling. The app bundles no ad SDK and no Advertising ID component.</p>
 
 <h2>2. Data that stays on your device</h2>
 <table>
@@ -76,10 +77,15 @@
         <td>On-device database and preference files</td>
     </tr>
 </table>
-<p>This data is never uploaded automatically; it leaves the device only when you explicitly export or share it in the app.</p>
+<p>The app never uploads this data on its own; it leaves the device only when you explicitly export or share it in the app.</p>
+
+<h3>Android system backup (important)</h3>
+<p>The app enables Android system backup but <strong>excludes</strong> the ride database <code>rideguide.db</code> and the health cache database <code>health_cache.db</code> from its backup rules: rides, track points, training plans, posture analysis, gym logs and weight logs are <strong>not</strong> included in system backup and are not carried over during device migration.</p>
+<p>However, <strong>preferences (including your body profile, unit and reminder settings, and map/display preferences) and some app files are not excluded</strong>. They may be included in Android auto backup or device transfer and therefore stored in <strong>your own Google account</strong> backup space. That backup is held by Google under your account settings; we cannot access, read or delete its contents.</p>
+<p>To prevent this, turn off backup and delete existing backup data in Settings → Google → Backup, or clear the app's data in Settings → Apps → RideGuide → Storage.</p>
 
 <h2>3. Data that leaves your device</h2>
-<p>Version 1.0 makes only the four kinds of requests below, all tied to your explicit action or to baseline service integrity checks.</p>
+<p>Version 1.0 makes only the <strong>five kinds</strong> of requests below, each tied to an action you take or to baseline service integrity checks.</p>
 
 <table>
     <tr>
@@ -88,9 +94,19 @@
         <th>Recipient</th>
     </tr>
     <tr>
-        <td>Training plan context: age, gender, resting/max heart rate, weight, experience level, training days per week, historical ride baseline (speed and heart-rate percentiles, estimated FTP, Z2 minutes), commute route summary (distance/elevation/slope), calendar holidays and available time slots, recent session status</td>
+        <td>Map and place services: map tile requests, place keyword searches, reverse geocoding between coordinates and addresses, start/end coordinates needed for routing</td>
+        <td>Opening the map, searching a destination, picking a start/end address, showing the name of your current location during a ride, generating or matching a commute route</td>
+        <td>International build: Google Maps Platform; domestic build: AMap open platform</td>
+    </tr>
+    <tr>
+        <td>Current location coordinates (full-precision latitude/longitude, not coarsened)</td>
+        <td>Opening or refreshing weather</td>
+        <td>Open-Meteo; if that fails, Android system geocoding (provided by Google Play services in the international build)</td>
+    </tr>
+    <tr>
+        <td>Training plan context: age, gender, resting/max heart rate, weight, experience level, training days per week, historical ride baseline (speed and heart-rate percentiles, estimated FTP, Z2 minutes), commute route summary (distance/elevation/slope), calendar holidays and available time slots, recent session status; plus the year + country/region code used for holiday lookups</td>
         <td>After you accept the AI online-features terms and explicitly generate or reword a plan</td>
-        <td>Firebase AI Logic → Google Vertex AI (Gemini)</td>
+        <td>Firebase AI Logic → Google Vertex AI (Gemini); holidays: holiday-cn / Nager.Date</td>
     </tr>
     <tr>
         <td>Crash stack trace, device model, OS version, app version</td>
@@ -98,21 +114,13 @@
         <td>Firebase Crashlytics</td>
     </tr>
     <tr>
-        <td>Approximate latitude/longitude (weather lookup)</td>
-        <td>Opening weather</td>
-        <td>Open-Meteo</td>
-    </tr>
-    <tr>
-        <td>Year + country/region code (public holidays)</td>
-        <td>Holiday lookup when generating a plan</td>
-        <td>holiday-cn / Nager.Date</td>
-    </tr>
-    <tr>
         <td>App and device integrity verdict</td>
         <td>Requests to Firebase services</td>
         <td>Google Play Integrity → Firebase App Check</td>
     </tr>
 </table>
+
+<p>Every request above carries your <strong>IP address and basic connection information</strong> (such as User-Agent and request time). This is inherent to internet communication, and the recipient may be able to infer an approximate network location from it; the app does not log it separately, does not link it to your ride data and never uses it for advertising. All network requests use <strong>HTTPS</strong>.</p>
 
 <h2>4. Capabilities not enabled in 1.0</h2>
 <div class="frozen">
@@ -122,20 +130,22 @@
     <li><strong>Group rides and live location sharing</strong> (including "nearby group rides") — not enabled. No live coordinates are uploaded.</li>
     <li><strong>Weekly leaderboard</strong> — not enabled. No display name, photo URL, weekly distance or duration is uploaded.</li>
     <li><strong>Community GPX sharing</strong> — not enabled. No route file is uploaded to cloud storage.</li>
-    <li><strong>Google Drive cloud backup</strong> — not enabled. The app does not read or write your Drive app data folder; backup and restore work locally on the device only.</li>
+    <li><strong>In-app Google Drive backup</strong> — not enabled. The app does not read or write your Drive app data folder and offers no Drive upload or download entry; in-app backup and restore work locally on the device only. Note that <strong>Android system backup</strong> is a separate mechanism — see section 2.</li>
     <li><strong>Health Connect integration</strong> — not enabled. The manifest declares no Health Connect permission, no resting heart rate, heart-rate variability or sleep data is read, and no related entry appears in the UI.</li>
     <li><strong>Cloud posture analysis</strong> — not enabled. Posture analysis runs entirely on-device; no metrics or key frames are uploaded.</li>
     <li><strong>Google Sign-In</strong> — not enabled. The app does not request Google account information.</li>
+    <li><strong>Remote / cloud text-to-speech</strong> — not enabled. The voice coach plays audio clips bundled with the app; when a clip is missing it falls back to the <strong>device's built-in TTS engine</strong>, which synthesizes speech locally. Coach phrases are never sent to a remote speech service, and audio stays in memory or in a local temporary cache only.</li>
 </ul>
 
 <h2>5. Cloud AI (Vertex AI)</h2>
 <p>Only after you accept the AI online-features terms in the app and explicitly tap to generate or reword a plan does the app send the training plan context from section 3 to Firebase AI Logic, processed by Google Vertex AI Gemini models that return the plan or copy suggestion. Raw GPS tracks, posture key frames and raw sensor data are never uploaded. Requests are processed by Google under its Cloud / Gemini API terms. Revoking the AI terms or clearing cloud AI settings stops further requests.</p>
+<p><strong>About AI-generated content</strong>: training plans, coach notes and weekly reviews are produced by a generative model and may be wrong, biased or unsuited to your condition. They are suggestions only, <strong>not medical, rehabilitation or nutrition advice</strong>, and do not replace professional guidance. Judge them against your own condition, and consult a doctor if you have an illness, injury or medication. You can turn AI features off in About &amp; Privacy at any time; plans can still be generated on-device afterwards.</p>
 
 <h2>6. Crash reporting</h2>
-<p>Firebase Crashlytics collects crash stack traces, device model, OS version, app version and error logs only after you accept this policy and while crash reporting stays enabled in About &amp; Privacy. Logs may contain device state but never Authorization headers, images or GPS coordinates.</p>
+<p>Firebase Crashlytics collects crash stack traces, device model, OS version, app version and error logs only after you accept this policy and while crash reporting stays enabled in About &amp; Privacy. Logs may contain device state but <strong>no account, email address or advertising identifier</strong>. They carry a <strong>randomly generated Firebase installation ID</strong> that only groups crashes from the same installation; it cannot be traced back to you. Crash logs are deleted automatically under Firebase's default <strong>90-day</strong> rolling retention.</p>
 
 <h2>7. Weather lookups</h2>
-<p>Opening weather sends the approximate latitude/longitude of your current location to Open-Meteo to fetch the forecast. No account information or track is sent.</p>
+<p>When you open or refresh weather, the app sends your <strong>current location coordinates</strong> (the latitude/longitude provided by system location, not coarsened or reduced in precision) to Open-Meteo over HTTPS to fetch the forecast. If the Open-Meteo request fails, the app calls <strong>Android system geocoding</strong> (provided by Google Play services in the international build) with the same coordinates to resolve a city name for the fallback display. Weather requests contain no account, email address or ride track.</p>
 
 <h2>8. App Check and device integrity</h2>
 <p>The app uses Firebase App Check with Google Play Integrity to verify that requests come from an unmodified, genuine install. The check sends the app signature and a device integrity verdict to Google; it does not include ride data.</p>
@@ -154,7 +164,7 @@
     <li><strong>Google Firebase</strong> (AI Logic, Crashlytics, App Check) — <a href="https://firebase.google.com/support/privacy">Firebase privacy</a></li>
     <li><strong>Google Vertex AI / Gemini</strong> — <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud data processing terms</a></li>
     <li><strong>Google Play Integrity</strong> — <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
-    <li><strong>Maps</strong>: Google Maps in the international build — <a href="https://policies.google.com/privacy">Google privacy policy</a>; AMap provides maps and location in the domestic build.</li>
+    <li><strong>Maps and places</strong>: Google Maps Platform (tiles, place search, geocoding, routing) in the international build — <a href="https://policies.google.com/privacy">Google privacy policy</a>; AMap open platform (maps, location, search, cycling routes) in the domestic build — <a href="https://lbs.amap.com/pages/privacy/">AMap privacy policy</a>.</li>
     <li><strong>Open-Meteo</strong> (weather) — <a href="https://open-meteo.com/en/terms">terms</a></li>
     <li><strong>Public holidays</strong>: holiday-cn for mainland China and the Nager.Date public-holiday API elsewhere; only the year and country/region code are sent, never location or personal identifiers.</li>
 </ul>
@@ -164,28 +174,97 @@
     <li>On-device data: until you delete it in the app, clear app data, or uninstall.</li>
     <li>Crashlytics logs: rolling 90-day retention, the Firebase default.</li>
     <li>Requests already sent to Google Vertex AI: retained under Google Cloud terms; the app keeps no copy.</li>
+    <li>Preferences inside Android system backup: kept until you clear them in your Google account backup settings; we cannot delete them for you.</li>
 </ul>
-<p>See <a href="data-deletion-en.html">Data deletion</a> for the steps, including a web route that works without installing the app.</p>
+<p>See <a href="data-deletion-en.html">Data deletion</a> for the steps, including a web route and an email address that work without installing the app.</p>
 
 <h2>12. Your rights</h2>
 <ul>
     <li>View, export and delete on-device data in the app.</li>
     <li>Turn off crash reporting, revoke AI terms, or revoke overall privacy consent in About &amp; Privacy.</li>
     <li>Revoke permissions anytime in system settings.</li>
-    <li>Submit a data deletion request through the web route in <a href="data-deletion-en.html">Data deletion</a>.</li>
+    <li>Submit a data deletion request by email or through the web route in <a href="data-deletion-en.html">Data deletion</a>.</li>
+    <li>Ask questions or lodge a complaint about this policy or our processing.</li>
 </ul>
+<p><strong>If you are in the EEA, the UK or Switzerland</strong>, you also have the rights below. You can exercise them at any time through the email in section 15, free of charge and without any loss of service:</p>
+<ul>
+    <li><strong>Access</strong>: confirm whether we process your personal data and obtain a copy.</li>
+    <li><strong>Rectification</strong>: have inaccurate personal data corrected.</li>
+    <li><strong>Erasure</strong> (right to be forgotten): have personal data deleted.</li>
+    <li><strong>Restriction</strong>: restrict processing while lawfulness is disputed.</li>
+    <li><strong>Objection</strong>: object to processing based on legitimate interests (such as crash reporting).</li>
+    <li><strong>Portability</strong>: receive the data you provided in a structured, commonly used, machine-readable format (the in-app export is that format).</li>
+    <li><strong>Withdraw consent</strong>: at any time, without affecting the lawfulness of prior processing.</li>
+    <li><strong>Complain</strong>: to your local data protection authority, see section 18.</li>
+</ul>
+<p>Because 1.0 has no accounts, almost all data exists only on your device: access, rectification, erasure and portability are therefore performed directly through in-app features. We hold no account for you, so we cannot locate your on-device data from an email address. We reply within <strong>7 business days</strong> with the practical steps available.</p>
 
 <h2>13. Children</h2>
-<p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
+<p>The app is not directed at children under 13 (under 16 in the EEA and the UK) and does not knowingly collect their data. If you believe a child has provided us with personal data, contact us at the email in section 15 and we will delete it promptly.</p>
 
 <h2>14. Policy changes</h2>
-<p>Updates are published on this page with a new date. If a new data use is introduced, the app asks for consent again.</p>
+<p>Updates are published on this page with a new version number and date at the top. If a new data use is introduced, the app asks for consent again. Prior versions are available on request via the email in section 15.</p>
 
 <div class="contact">
-    <h2>15. Contact</h2>
-    <p>Questions and requests: <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a></p>
-    <p>For data deletion, use the in-app or web route described in <a href="data-deletion-en.html">Data deletion</a>.</p>
+    <h2>15. Contact (data controller)</h2>
+    <p><strong>Data controller</strong>: Zhao Tao, Hangzhou, China (independent developer of RideGuide).</p>
+    <p><strong>Contact email</strong>: <a href="mailto:rideguide.labs@foxmail.com">rideguide.labs@foxmail.com</a></p>
+    <p>Use this address for data deletion, rights requests, policy questions and complaints. <strong>You do not need an app account or a GitHub account.</strong></p>
+    <p><strong>Alternative channel</strong>: GitHub Issues — <a href="https://github.com/fancylk/RideGuide/issues">https://github.com/fancylk/RideGuide/issues</a> (that repository is currently not public; if the link does not open, please use the email above — we treat requests the same regardless of channel).</p>
+    <p>For deletion steps see <a href="data-deletion-en.html">Data deletion</a>.</p>
+    <!-- TODO(B1): if fancylk/RideGuide becomes public, drop the "currently not public" note and promote Issues to an equal channel; until then the email is the only working channel — do not remove it. -->
 </div>
+
+<h2>16. Legal bases for processing (EEA / UK)</h2>
+<p>If you are in the EEA or the UK, we process your personal data under Article 6 of the GDPR / UK GDPR as follows:</p>
+<table>
+    <tr>
+        <th>Processing activity</th>
+        <th>Legal basis</th>
+    </tr>
+    <tr>
+        <td>Recording rides, sensor data, training and gym logs; providing map navigation and on-device analysis</td>
+        <td>Performance of a contract (Art. 6(1)(b)) — the core features you requested</td>
+    </tr>
+    <tr>
+        <td>Requesting location, Bluetooth, notification and camera permissions and using those features</td>
+        <td>Performance of a contract (Art. 6(1)(b)) and your consent (Art. 6(1)(a)), revocable in system settings at any time</td>
+    </tr>
+    <tr>
+        <td>Weather, maps and place search, reverse geocoding, holiday lookups</td>
+        <td>Performance of a contract (Art. 6(1)(b)) — features you invoke; the necessary connection data is also covered by legitimate interests (Art. 6(1)(f))</td>
+    </tr>
+    <tr>
+        <td>Crash reporting (Crashlytics) and App Check integrity verification</td>
+        <td>Legitimate interests (Art. 6(1)(f)) — diagnosing failures and protecting service and install integrity; you can turn crash reporting off in About &amp; Privacy</td>
+    </tr>
+    <tr>
+        <td>Sending training plan context to Vertex AI to generate or reword a plan</td>
+        <td>Your explicit consent (Art. 6(1)(a)), given by accepting the in-app AI online-features terms and revocable at any time</td>
+    </tr>
+</table>
+<p><strong>Health data</strong>: heart rate and heart-rate variability are special-category data under Article 9 GDPR. In version 1.0 they are <strong>processed and stored only on your device</strong> and are not transmitted to us or to third parties, so no Article 9 transfer takes place. If a future version needs to upload them, we will obtain your explicit consent (Art. 9(2)(a)) and update this policy first.</p>
+<p>We do <strong>not</strong> carry out automated decision-making with legal effects, and we do not build advertising profiles or track you across apps.</p>
+
+<h2>17. International transfers</h2>
+<p>We do not operate servers and keep no copy of your ride or health data outside your device. However, the requests listed in section 3 transmit data to recipients outside your country, principally <strong>Google</strong> (Firebase, Vertex AI, Play Integrity, Google Maps Platform in the international build) and <strong>Open-Meteo</strong>; in the domestic build, AMap, holiday-cn and Nager.Date handle requests in their own regions.</p>
+<p>Where data is transferred from the EEA or the UK to a third country, we rely on one of the following:</p>
+<ul>
+    <li><strong>Adequacy</strong>: for recipients certified under the <strong>EU-US Data Privacy Framework (DPF)</strong>, the European Commission's adequacy decision of 10 July 2023 and its UK extension;</li>
+    <li><strong>Standard Contractual Clauses (SCC)</strong>: for recipients not DPF-certified, the European Commission's 2021/914 SCCs, with the ICO International Data Transfer Addendum for UK transfers;</li>
+    <li>Where needed, transfer impact assessments and additional technical measures (HTTPS in transit, minimised fields, no raw track upload).</li>
+</ul>
+<p>You can request further information about the applicable transfer mechanism via the email in section 15. Requests from mainland China in the domestic build go to AMap in-country; the international build does not send data to AMap.</p>
+
+<h2>18. Complaints</h2>
+<p>If you object to how we process data, please contact us first at the email in section 15; we reply within <strong>7 business days</strong> and try to resolve the issue.</p>
+<p>You also have the right to complain to a supervisory authority at any time, without contacting us first:</p>
+<ul>
+    <li><strong>EEA</strong>: the data protection authority in your member state, listed by the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">EDPB</a>.</li>
+    <li><strong>United Kingdom</strong>: the Information Commissioner's Office (ICO), <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</li>
+    <li><strong>Mainland China</strong>: the 12377 reporting centre or your local cyberspace administration.</li>
+    <li><strong>Other regions</strong>: your local consumer or data protection authority.</li>
+</ul>
 
 </body>
 </html>
